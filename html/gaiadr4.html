@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia DR4 at Flatiron</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem;
+         line-height: 1.5; color: #222; background: #fff; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .2rem; }
+  a { color: #0b5cad; }
+  code { background: #f2f2f2; padding: 0 .25em; word-break: break-all; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: .4rem .6rem; border-bottom: 1px solid #eee; }
+  .note { color: #555; font-size: .95rem; }
+</style>
+</head>
+<body>
+<h1>Gaia DR4 at the Flatiron Institute</h1>
+<!--<p class="note">A mirror of the ESA Gaia DR4 release, with four ways to use it.</p>-->
+
+<p>The Flatiron Institute (New York, USA) hosts a full mirror of ESA Gaia DR4 as a Partner Data Center. The raw files, directory layout and file names are
+unchanged from the ESA repository. For the authoritative data and documentation, see the
+<a href="https://gea.esac.esa.int/archive/">Gaia Archive</a> and the
+<a href="https://gea.esac.esa.int/archive/documentation/GDR4/index.html">Gaia DR4 documentation</a>.</p>
+
+<h2>Which access method should I use?</h2>
+<table>
+  <tr><th>I want to&hellip;</th><th>Use</th></tr>
+  <tr><td>Copy the full release, whole tables, or any large amount of data</td><td><a href="#globus">Globus</a></td></tr>
+  <tr><td>Query or subset the data, or download small pieces, without moving the big files</td><td><a href="#binder">BinderHub</a></td></tr>
+  <tr><td>Download some curated data subsets or value-added catalogs</td><td><a href="#http">HTTP</a></td></tr>
+  <tr><td>Look up and inspect a single source</td><td><a href="#bhumi">Bhumi</a></td></tr>
+</table>
+
+<h2 id="globus">Globus: large transfers and full copies</h2>
+<p>The whole mirror is available read-only as a Globus collection to anyone with a Globus login.
+Use Globus for any large transfer. It runs in the background, retries automatically and can verify
+checksums.</p>
+<ul>
+  <li>Collection ID: <code>c2743934-0a89-4dd3-bba6-b96909d941b1</code></li>
+  <li><a href="https://app.globus.org/file-manager?origin_id=c2743934-0a89-4dd3-bba6-b96909d941b1">Open
+      in the Globus web app &rarr;</a></li>
+</ul>
+<p class="note">The full mirror is over 400 TB in over 1.6 million files. Check that you have
+enough space at the destination. Transfer one table (or a range of <code>region=</code> directories) at
+a time, and turn on &ldquo;verify file integrity after transfer&rdquo;.</p>
+
+<h2 id="binder">BinderHub: compute next to the data</h2>
+<p>Run Jupyter notebooks on Flatiron machines that have direct access to the mirror. Use it to
+query and subset the data, then download only the results you need.</p>
+<ul>
+  <li><a href="https://binder.flatironinstitute.org/~gaia/relay">binder.flatironinstitute.org/~gaia/relay &rarr;</a></li>
+</ul>
+<p class="note">Until December 7, 2026 the BinderHub is only open to members of the NYC Gaia Relay. After
+that, it will be open to everyone.</p>
+
+<h2 id="http">HTTP: subsets and value-added catalogs</h2>
+<p>You can download individual files directly via http. Use this for Flatiron's
+convenience subsets (<code>subsets/</code>) and community value-added catalogs
+(<code>value_added_catalogs/</code>). Please use Globus for anything large.</p>
+<ul>
+  <li><a href="dr4/subsets/">subsets/</a>: joined, column-trimmed subsets (e.g. nearby stars,
+      non-single stars, RVS mean spectra), each with a README</li>
+  <li><a href="dr4/value_added_catalogs/">value_added_catalogs/</a>: community contributions, not
+      ESA/DPAC products and not vetted. Cite each one as its README asks.</li>
+  <!--<li><a href="dr4/_readme_Flatiron.txt">_readme_Flatiron.txt</a>: details about this mirror</li>-->
+</ul>
+
+<h2 id="bhumi">Bhumi: single-source inspection</h2>
+<p>Look up an individual source and inspect its Gaia DR4 data in your browser. No code or
+downloads are needed.</p>
+<ul>
+  <li><a href="https://bhumi.flatironinstitute.org/">bhumi.flatironinstitute.org &rarr;</a></li>
+</ul>
+
+<h2>Data format</h2>
+<p>All ESA products are VOParquet files: regular Apache Parquet files with VO metadata (units, UCDs,
+descriptions) in the footer. Large tables are split into <code>region=</code> directories, which are
+nested HEALPix cells. Every table directory has ESA's <code>_MD5SUM.txt</code>.</p>
+
+<h2>Citation and license</h2>
+<p>If you use Gaia data, please follow ESA's
+  <a href="https://www.cosmos.esa.int/web/gaia-users/license">license</a> and
+  <a href="https://www.cosmos.esa.int/web/gaia-users/credits">citation guidelines</a>.
+<p>If you use the Flatiron mirror, or the Flatiron BinderHub, please
+  include an acknowledgement such as:</p>
+  <blockquote>This work used computing resources and data services provided by the Flatiron Institute,
+  including the Gaia DR4 mirror and computing infrastructure supported by the Scientific Computing Core
+  at the Flatiron Institute, a division of the Simons Foundation.</blockquote>
+
+</body>
+</html>
+
