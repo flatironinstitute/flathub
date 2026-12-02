@@ -3,6 +3,7 @@
   children:
     - gaiadr2
     - gaiadr3
+    - gaiadr4
     - ananke
     - gr8
 - name: cosmo-hydro

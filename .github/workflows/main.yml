@@ -8,12 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-      - uses: haskell/actions/setup@v2
+      - uses: haskell-actions/setup@v2
         with:
-          ghc-version: '9.0.2'
+          ghc-version: '9.10.3'
           enable-stack: true
-      - run: sudo apt-get install libhdf5-dev
-      - uses: actions/cache@v1
+      - run: sudo apt-get install libbz2-dev libhdf5-dev
+      - uses: actions/cache@v4
         with:
           path: ~/.stack
           key: ${{ runner.os }}-stack-${{ hashFiles('flathub.cabal') }}-${{ hashFiles('stack.yaml') }}
