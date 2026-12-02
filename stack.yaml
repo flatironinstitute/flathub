@@ -1,4 +1,4 @@
-resolver: lts-24.59
+resolver: lts-24.69
 packages:
 - '.'
 extra-deps:
@@ -9,8 +9,6 @@ extra-deps:
     commit: f7d1b4cf8a4159c2f7abdccc410cfb5046c7ae8a
   - git: https://github.com/dylex/hs-hdf5
     commit: fef08a26f3c8add943beb8463ef7a0cc41245df5
-  - git: https://github.com/ondrap/json-stream
-    commit: ee7f88de8dea4f3d78d33ef70ee28e2a2ef5db18
 flags:
   web-inv-route:
     snap: false
