@@ -46,6 +46,7 @@ routes = R.routes (
   , R.routeNormCase staticHtml
   , R.routeNormCase agoraPage
   , R.routeNormCase firePage
+  , R.routeNormCase gaiadr4Page
   , R.routeNormCase catalogPage
   , R.routeNormCase groupPage
   , R.routeNormCase comparePage
