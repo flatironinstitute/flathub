@@ -12,6 +12,7 @@ module Html
   , staticHtml
   , firePage
   , agoraPage
+  , gaiadr4Page
   , sqlSchema
   , csvSchema
   , attachment
@@ -209,6 +210,8 @@ topPage = getPath R.unit $ \() req -> do
                         <a .underline href="@{agoraPage !:? mempty}">AGORA
                       <li>  
                         <a .underline href="@{firePage !:? mempty}">FIRE
+                      <li>  
+                        <a .underline href="@{gaiadr4Page !:? mempty}">Gaia DR4
                       $forall cat <- catalogsSorted cats
                         <li>
                           <a .underline href="@{catalogPage !:? catalogName cat}">#{catalogTitle cat}
