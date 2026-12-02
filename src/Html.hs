@@ -137,6 +137,7 @@ htmlResponse _req hdrs body = do
               <div .dropdown-content .dropdown-second>
                 <a href="@{agoraPage !:? mempty}"><text>AGORA
                 <a href="@{firePage !:? mempty}"><text>FIRE
+                <a href="@{gaiadr4Page !:? mempty}"><text>Gaia DR4
                 $forall cat <- catalogsSorted cats
                   <a href="@{catalogPage !:? catalogName cat}">
                     <text>#{catalogTitle cat}
@@ -767,6 +768,9 @@ agoraPage = getPath "agora" $ \() -> R.routeAction staticHtml ["agora"]
 
 firePage :: Route ()
 firePage = getPath "fire" $ \() -> R.routeAction staticHtml ["fire"]
+
+gaiadr4Page :: Route ()
+gaiadr4Page = getPath "gaiadr4" $ \() -> R.routeAction staticHtml ["gaiadr4"]
 
 -- backwards compatibility
 
